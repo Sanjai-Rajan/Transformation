@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive 3D Transformation visualiser built for the Computer Graphics and Animation course — covering rotation, translation and scaling.">
+    <title>3D Transformation | Computer Graphics &amp; Animation</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<!-- ── Fixed Navbar ─────────────────────────────────────────── -->
+<nav id="navbar">
+    <a class="nav-logo" href="#">
+        <span class="nav-dot">•</span>
+        <span>3D &nbsp;·&nbsp; TRANSFORMATION</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#about"          id="nl-about">ABOUT</a></li>
+        <li><a href="#scope"          id="nl-scope">SPECIFICATIONS</a></li>
+        <li><a href="#features"       id="nl-features">FEATURES</a></li>
+        <li><a href="#architecture"   id="nl-arch">ARCHITECTURE</a></li>
+        <li><a href="#challenges"     id="nl-challenges">CHALLENGES</a></li>
+        <li><a href="#technologies"   id="nl-tech">TECHNOLOGIES</a></li>
+        <li><a href="#future"         id="nl-future">FUTURE</a></li>
+        <li><a href="#summary"        id="nl-summary">SUMMARY</a></li>
+        <li><a href="lab.html"        id="nl-lab">LAB →</a></li>
+    </ul>
+</nav>
+
+
+
+<!-- ── Top-right Corner Info ────────────────────────────────── -->
+<div id="corner-info">
+    <div class="ci-date" id="ci-date"></div>
+    <div class="ci-title">3D TRANSFORMATION</div>
+    <div class="ci-section" id="ci-section">#HERO</div>
+</div>
+
+<!-- ── Right Scroll Indicator ───────────────────────────────── -->
+<div id="scroll-indicator">
+    <div id="scroll-track"><div id="scroll-thumb"></div></div>
+    <div id="scroll-pct">0%</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+<section id="hero">
+    <div class="hero-gradient"></div>
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+        <div class="hero-tag">COMPUTER GRAPHICS &amp; ANIMATION</div>
+        <h1 class="hero-title">3D&nbsp;<span class="ht-accent">TRANSFORM</span></h1>
+        <p class="hero-sub">INTERACTIVE 3D TRANSFORMATION VISUALIZER</p>
+        <a href="lab.html" class="hero-cta" id="hero-start-btn">START YOUR TRANSFORMATION</a>
+    </div>
+    <div class="hero-scroll">SCROLL TO EXPLORE</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     01 — ABOUT THE PROJECT
+════════════════════════════════════════════════════════════ -->
+<section id="about">
+    <div class="section-num">01</div>
+    <div class="two-col">
+        <!-- Left -->
+        <div>
+            <div class="section-label">
+                <span class="label-line cyan"></span>
+                01 — ABOUT THE PROJECT
+            </div>
+            <h2 class="section-heading">
+                ABOUT <span class="accent-cyan">THIS</span><br>PROJECT
+            </h2>
+            <p class="body-text">
+                This project is developed as part of the Computer Graphics and Animation course.
+                It demonstrates the concepts of 3D transformation using interactive web technologies.
+            </p>
+            <p class="body-text">
+                The website provides an interactive environment where users can visualise how
+                objects behave in a three-dimensional space. The animations are designed to enhance
+                understanding of graphical transformations through real-time user interaction.
+            </p>
+        </div>
+
+        <!-- Right — Specifications / Scale & Scope -->
+        <div id="scope">
+            <div class="section-label">
+                <span class="label-line"></span>
+                02 — SPECIFICATIONS
+            </div>
+            <h2 class="section-heading">
+                SCALE &amp; <span class="accent-cyan">SCOPE</span>
+            </h2>
+            <p class="body-text">
+                Frame sequencing is pinned to scroll position — 64 full-HD frames mapped
+                linearly across the document height, with live WebGL scenes layered over
+                cinematic backdrops.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     03 — KEY FEATURES
+════════════════════════════════════════════════════════════ -->
+<section id="features">
+    <div class="section-num">03</div>
+    <div class="section-label">
+        <span class="label-line yellow"></span>
+        03 — KEY FEATURES
+    </div>
+    <h2 class="section-heading">
+        BUILT FOR <span class="accent-red">PERFORMANCE</span>
+    </h2>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">Real-time 3D Rotation</div>
+            <p class="feature-desc">Live transformation applied on every scroll event with no lag.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🖱️</div>
+            <div class="feature-title">Interactive User Controls</div>
+            <p class="feature-desc">Scroll position directly controls the frame sequence and viewpoint.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎞️</div>
+            <div class="feature-title">Smooth Animation</div>
+            <p class="feature-desc">Frame interpolation ensures fluid cinematic transitions.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📐</div>
+            <div class="feature-title">Responsive Design</div>
+            <p class="feature-desc">Adapts to any screen size without degrading the experience.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <div class="feature-title">Open-Source Stack</div>
+            <p class="feature-desc">Built entirely with free technologies accessible to all.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎥</div>
+            <div class="feature-title">HD Source Quality</div>
+            <p class="feature-desc">Frames sourced from 1920×1080 full HD video for crisp visuals.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     04 — IMPLEMENTATION & ARCHITECTURE
+════════════════════════════════════════════════════════════ -->
+<section id="architecture">
+    <div class="section-num">04</div>
+    <div class="section-label">
+        <span class="label-line cyan"></span>
+        04 — IMPLEMENTATION &amp; ARCHITECTURE
+    </div>
+    <h2 class="section-heading">
+        CORE <span class="accent-cyan">ARCHITECTURE</span>
+    </h2>
+    <p class="body-text" style="max-width:640px;">
+        The core logic of this application revolves around tying the 3D rendering pipeline
+        to the browser's native scroll events.
+    </p>
+
+    <div class="arch-list">
+        <div class="arch-item">
+            <div class="arch-step">01</div>
+            <div class="arch-body">
+                <div class="arch-title">Scene Setup</div>
+                <p class="arch-desc">A Three.js Scene, PerspectiveCamera, and WebGLRenderer are initialized to fill the viewport.</p>
+            </div>
+        </div>
+        <div class="arch-item">
+            <div class="arch-step">02</div>
+            <div class="arch-body">
+                <div class="arch-title">Scroll Mapping</div>
+                <p class="arch-desc">The vertical scroll position (window.scrollY) is calculated as a percentage of the total document height. This percentage is then mapped directly to the transformation matrices (translation, rotation, and scaling) of the 3D objects.</p>
+            </div>
+        </div>
+        <div class="arch-item">
+            <div class="arch-step">03</div>
+            <div class="arch-body">
+                <div class="arch-title">Render Loop</div>
+                <p class="arch-desc">A requestAnimationFrame loop ensures that the canvas updates seamlessly, recalculating the matrix math on every frame to match the user's scroll depth.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     05 — CHALLENGES & OPTIMIZATION
+════════════════════════════════════════════════════════════ -->
+<section id="challenges">
+    <div class="section-num">05</div>
+    <div class="section-label">
+        <span class="label-line yellow"></span>
+        05 — CHALLENGES &amp; OPTIMIZATION
+    </div>
+    <h2 class="section-heading">
+        PERF &amp; <span class="accent-yellow">CHALLENGES</span>
+    </h2>
+
+    <div class="two-col" style="margin-top: 40px;">
+        <div>
+            <p class="body-text">
+                Achieving smooth, cinematic 60fps transitions required strict performance management.
+                The primary challenge was preventing scroll lag caused by excessive render calls.
+            </p>
+            <p class="body-text">
+                This was solved by ensuring the transformation matrices are only recalculated when
+                a change in the scroll position is detected, and by using lightweight, low-poly
+                geometries for the WebGL scenes to ensure rapid rendering across all devices.
+            </p>
+        </div>
+        <div class="challenge-stats">
+            <div class="stat-card">
+                <div class="stat-num accent-cyan">60</div>
+                <div class="stat-label">FPS Target</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num accent-yellow">64</div>
+                <div class="stat-label">HD Frames</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num accent-cyan">1920</div>
+                <div class="stat-label">px Frame Width</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num accent-yellow">0</div>
+                <div class="stat-label">Dependencies (extra)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     06 — TECHNOLOGIES USED
+════════════════════════════════════════════════════════════ -->
+<section id="technologies">
+    <div class="section-num">06</div>
+    <div class="section-label">
+        <span class="label-line cyan"></span>
+        06 — TECHNOLOGIES USED
+    </div>
+    <h2 class="section-heading">
+        THE <span class="accent-cyan">STACK</span>
+    </h2>
+    <p class="body-text" style="max-width:560px;">
+        This project is built using open-source web technologies, combining foundational web
+        standards with powerful graphics and animation libraries.
+    </p>
+
+    <div style="margin-top:32px;">
+        <div class="tech-row">
+            <span class="tech-num">01</span>
+            <span class="tech-name">HTML</span>
+            <span class="tech-role">STRUCTURE</span>
+            <span class="tech-desc">HyperText Markup Language — semantic markup providing the document skeleton and accessibility layer.</span>
+        </div>
+        <div class="tech-row">
+            <span class="tech-num">02</span>
+            <span class="tech-name">CSS</span>
+            <span class="tech-role">PRESENTATION</span>
+            <span class="tech-desc">Cascading Style Sheets — custom properties, CSS Grid, animations and dark-mode theming.</span>
+        </div>
+        <div class="tech-row">
+            <span class="tech-num">03</span>
+            <span class="tech-name">JS</span>
+            <span class="tech-role">LOGIC &nbsp;· ES2022</span>
+            <span class="tech-desc">JavaScript ES2022 — ES modules driving scene control, scroll events and UI state.</span>
+        </div>
+        <div class="tech-row">
+            <span class="tech-num">04</span>
+            <span class="tech-name">THREE</span>
+            <span class="tech-role">3D ENGINE &nbsp;· r128</span>
+            <span class="tech-desc">Three.js r128 — WebGL abstraction: scene graph, lighting, OrbitControls, OBJ loader.</span>
+        </div>
+        <div class="tech-row">
+            <span class="tech-num">05</span>
+            <span class="tech-name">CANVAS</span>
+            <span class="tech-role">RENDERING</span>
+            <span class="tech-desc">HTML5 Canvas API — used as the WebGL rendering surface by Three.js.</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     07 — FUTURE ENHANCEMENTS
+════════════════════════════════════════════════════════════ -->
+<section id="future">
+    <div class="section-num">07</div>
+    <div class="section-label">
+        <span class="label-line yellow"></span>
+        07 — FUTURE ENHANCEMENTS
+    </div>
+    <h2 class="section-heading">
+        WHAT'S <span class="accent-yellow">NEXT</span>
+    </h2>
+    <p class="body-text" style="max-width:600px;">
+        While the current build successfully demonstrates linear transformations, future iterations
+        of this project could include:
+    </p>
+
+    <div class="future-grid">
+        <div class="future-card">
+            <div class="future-icon">🥽</div>
+            <div class="future-title">WebXR Integration</div>
+            <p class="future-desc">Allowing users to view the transformations in an immersive VR/AR environment.</p>
+        </div>
+        <div class="future-card">
+            <div class="future-icon">💡</div>
+            <div class="future-title">Lighting Manipulation</div>
+            <p class="future-desc">Tying ambient and directional lighting to the scroll position to create dynamic shadows as objects rotate and scale.</p>
+        </div>
+        <div class="future-card">
+            <div class="future-icon">📁</div>
+            <div class="future-title">Custom Object Uploads</div>
+            <p class="future-desc">Allowing users to import their own .obj or .gltf files to see how transformations affect different geometries.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     08 — SUMMARY
+════════════════════════════════════════════════════════════ -->
+<section id="summary">
+    <div class="section-num">08</div>
+    <div class="section-label">
+        <span class="label-line cyan"></span>
+        08 — SUMMARY
+    </div>
+    <h2 class="section-heading">
+        THE <span class="accent-cyan">TAKEAWAY</span>
+    </h2>
+
+    <div class="two-col" style="margin-top: 40px;">
+        <div>
+            <p class="body-text">
+                This project successfully demonstrates the concept of 3D transformation —
+                specifically translation, rotation, and scaling — using modern web technologies.
+                It highlights how mathematical transformations can be applied to create interactive
+                and visually appealing graphics.
+            </p>
+            <p class="body-text">
+                The project showcases the potential of web-based tools in building real-time 3D
+                applications, making advanced computer graphics concepts accessible directly in
+                the browser.
+            </p>
+        </div>
+        <div class="key-takeaway">
+            <div class="kt-quote">"</div>
+            <p class="kt-text">
+                3D transformation matrices are the mathematical backbone of all modern graphics
+                pipelines — from mobile games to Hollywood VFX to this very scroll experience.
+            </p>
+            <div class="kt-label">KEY TAKEAWAY</div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="summary-cta-wrap">
+        <a href="lab.html" class="hero-cta" id="summary-start-btn">START YOUR TRANSFORMATION →</a>
+    </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer>
+    <div class="footer-left">
+        <span class="footer-logo">• 3D · TRANSFORMATION</span>
+        <span class="footer-author">DEVELOPED BY Sanjai Rajan P R</span>
+    </div>
+    <div class="footer-right">
+        <span class="footer-copy">© 2026 · All Rights Reserved</span>
+        <span class="footer-stack">Computer Graphics &amp; Animation · Three.js · WebGL</span>
+    </div>
+</footer>
+
+<script>
+    // ── Date ──
+    const d = new Date();
+    document.getElementById('ci-date').textContent =
+        `${d.getDate()} ${d.getMonth()+1} ${String(d.getFullYear()).slice(2)} · ${d.getFullYear()}`;
+
+    // ── Active nav + corner section + scroll % ──
+    const sections = document.querySelectorAll('section[id]');
+    const sectionMap = {
+        hero:         '#HERO',
+        about:        '#ABOUT',
+        features:     '#FEATURES',
+        architecture: '#ARCH',
+        challenges:   '#PERF',
+        technologies: '#TECH',
+        future:       '#FUTURE',
+        summary:      '#SUMMARY'
+    };
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                document.getElementById('ci-section').textContent =
+                    sectionMap[e.target.id] || '#' + e.target.id.toUpperCase();
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+                if (link) link.classList.add('active');
+            }
+        });
+    }, { threshold: 0.25 });
+    sections.forEach(s => observer.observe(s));
+
+    // ── Scroll thumb ──
+    window.addEventListener('scroll', () => {
+        const pct = Math.round(scrollY / (document.body.scrollHeight - innerHeight) * 100);
+        document.getElementById('scroll-thumb').style.height = pct + '%';
+        document.getElementById('scroll-pct').textContent = pct + '%';
+    });
+</script>
+
+</body>
+</html>

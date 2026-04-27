@@ -1,0 +1,493 @@
+/* =========================================
+   3D Transformation Lab — Stylesheet
+   Blue → Violet → Red | Glassmorphism
+   Light & Dark Modes
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,300;0,400;0,600;0,700;1,300;1,400&family=Share+Tech+Mono&display=swap');
+
+
+/* ── Gradient token ────────────────────── */
+:root {
+    --grad:      linear-gradient(100deg, #4f8ef7 0%, #7c3aed 50%, #e84545 100%);
+    --grad-glow: linear-gradient(100deg, rgba(79,142,247,0.25) 0%, rgba(124,58,237,0.18) 50%, rgba(232,69,69,0.2) 100%);
+    --blue:      #4f8ef7;
+    --violet:    #7c3aed;
+    --red:       #e84545;
+}
+
+/* ── Light Theme ───────────────────────── */
+:root {
+    --bg:           #c8cde8;
+    --text:         #12152a;
+    --text-dim:     rgba(18,21,42,0.55);
+    --glass-bg:     rgba(220,225,248,0.72);
+    --glass-border: rgba(124,58,237,0.14);
+    --card-bg:      rgba(228,232,252,0.85);
+    --card-border:  rgba(79,142,247,0.13);
+    --input-bg:     rgba(210,215,240,0.9);
+    --border:       rgba(79,142,247,0.14);
+    --shadow-panel: 0 8px 32px rgba(60,80,200,0.12), 0 2px 8px rgba(0,0,0,0.07), 0 0 0 1px rgba(124,58,237,0.07);
+    --shadow-card:  0 4px 16px rgba(60,80,200,0.09), 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-popup: 0 12px 48px rgba(60,80,200,0.16), 0 2px 8px rgba(0,0,0,0.1);
+    --shadow-ctrl:  0 -4px 24px rgba(60,80,200,0.1),  0 8px 32px rgba(0,0,0,0.07);
+}
+
+/* ── Dark Theme ────────────────────────── */
+[data-theme="dark"] {
+    --bg:           #060910;
+    --text:         #e8ecff;
+    --text-dim:     rgba(210,220,255,0.5);
+    --glass-bg:     rgba(14,18,36,0.82);
+    --glass-border: rgba(79,142,247,0.18);
+    --card-bg:      rgba(16,22,42,0.9);
+    --card-border:  rgba(79,142,247,0.14);
+    --input-bg:     rgba(8,12,28,0.85);
+    --border:       rgba(255,255,255,0.08);
+    --shadow-panel: 0 8px 40px rgba(0,0,0,0.65), 0 2px 8px rgba(0,0,0,0.5), 0 0 0 1px rgba(79,142,247,0.12);
+    --shadow-card:  0 4px 20px rgba(0,0,0,0.5), 0 1px 4px rgba(0,0,0,0.4);
+    --shadow-popup: 0 12px 48px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+    --shadow-ctrl:  0 -4px 24px rgba(0,0,0,0.5), 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ── Base ──────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    overflow: hidden;
+    font-family: 'Josefin Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.4s, color 0.4s;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════════════════
+   LEFT PANEL — glassmorphism
+   ═══════════════════════════════════════════ */
+#ui-panel {
+    position: absolute;
+    top: 15px; left: 15px;
+    width: 294px;
+    max-height: calc(100vh - 30px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    z-index: 100;
+    padding-bottom: 4px;
+}
+
+#ui-panel::-webkit-scrollbar { width: 3px; }
+#ui-panel::-webkit-scrollbar-track { background: transparent; }
+#ui-panel::-webkit-scrollbar-thumb {
+    background: var(--grad);
+    border-radius: 2px;
+}
+
+/* ── Panel Header ── */
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 13px 16px;
+    box-shadow: var(--shadow-panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+/* animated gradient shimmer top border */
+.panel-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; right: 0; height: 2px;
+    background: var(--grad);
+    animation: shimmer 3s linear infinite;
+}
+@keyframes shimmer {
+    0%   { left: -100%; }
+    100% { left: 100%;  }
+}
+
+.panel-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.panel-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--grad);
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(79,142,247,0.7), 0 0 20px rgba(124,58,237,0.4);
+    animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(79,142,247,0.6), 0 0 16px rgba(124,58,237,0.3); }
+    50%       { box-shadow: 0 0 14px rgba(232,69,69,0.7), 0 0 28px rgba(124,58,237,0.5); }
+}
+
+/* ── Theme Toggle ── */
+.theme-toggle {
+    cursor: pointer;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-family: 'Share Tech Mono', monospace;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    flex: none; width: auto;
+}
+.theme-toggle:hover {
+    border-color: var(--blue);
+    background: rgba(79,142,247,0.1);
+    transform: translateY(-1px);
+}
+
+/* ── Generic Glass Card ── */
+.ui-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 13px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    flex-shrink: 0;
+    transition: box-shadow 0.25s;
+}
+.ui-card:hover { box-shadow: var(--shadow-panel); }
+
+.ui-card-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ── Select ── */
+select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s;
+    appearance: auto;
+}
+select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(79,142,247,0.12); }
+
+/* ── Drop Zone ── */
+#dropZone {
+    border: 2px dashed var(--border);
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    border-radius: 9px;
+    background: var(--input-bg);
+    color: var(--text-dim);
+    margin-top: 8px;
+    transition: border-color 0.2s, background 0.2s;
+}
+#dropZone:hover { border-color: var(--violet); background: rgba(124,58,237,0.06); }
+
+/* ═══════════════════════════════════════════
+   TRANSFORM CARDS
+   ═══════════════════════════════════════════ */
+#transforms-container {
+    display: flex; flex-direction: column; gap: 9px;
+}
+
+.transform-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 13px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.2s;
+}
+.transform-card:hover {
+    box-shadow: var(--shadow-panel);
+    transform: translateX(2px);
+}
+
+/* left accent bar */
+.transform-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0; width: 3px;
+    border-radius: 13px 0 0 13px;
+    transition: opacity 0.2s;
+}
+.tc-blue::before   { background: var(--blue);   box-shadow: 2px 0 12px rgba(79,142,247,0.35); }
+.tc-violet::before { background: var(--violet); box-shadow: 2px 0 12px rgba(124,58,237,0.35); }
+.tc-red::before    { background: var(--red);    box-shadow: 2px 0 12px rgba(232,69,69,0.35);  }
+
+/* inner subtle glow tint on hover */
+.tc-blue:hover   { border-color: rgba(79,142,247,0.3);  }
+.tc-violet:hover { border-color: rgba(124,58,237,0.3);  }
+.tc-red:hover    { border-color: rgba(232,69,69,0.28);  }
+
+/* card header / label */
+label.section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'Josefin Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+    -webkit-text-fill-color: unset;
+    color: var(--text-dim);
+}
+label.clickable-label { cursor: pointer; transition: color 0.15s; }
+label.clickable-label:hover {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.tc-blue   label.clickable-label:not(:hover) { color: rgba(79,142,247,0.85);  }
+.tc-violet label.clickable-label:not(:hover) { color: rgba(124,58,237,0.85); }
+.tc-red    label.clickable-label:not(:hover) { color: rgba(232,69,69,0.85);  }
+
+.label-hint {
+    font-size: 0.6rem;
+    opacity: 0.3;
+    font-weight: 400;
+    font-family: 'Josefin Sans', sans-serif;
+    text-transform: none;
+    letter-spacing: 0;
+    -webkit-text-fill-color: currentColor;
+    transition: opacity 0.15s;
+    margin-left: 2px;
+    font-style: italic;
+}
+label.clickable-label:hover .label-hint { opacity: 0.75; }
+
+/* ── Input Rows ── */
+.input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.input-row:last-child { margin-bottom: 0; }
+
+.axis-label {
+    width: 14px; font-weight: 800; font-size: 0.78rem;
+    flex-shrink: 0; font-family: 'Share Tech Mono', monospace;
+}
+
+.input-row > input[type="range"] {
+    flex: 1; cursor: pointer; height: 4px;
+}
+.tc-blue   .input-row > input[type="range"] { accent-color: var(--blue);   }
+.tc-violet .input-row > input[type="range"] { accent-color: var(--violet); }
+.tc-red    .input-row > input[type="range"] { accent-color: var(--red);    }
+
+.input-row > input[type="number"] {
+    width: 60px; padding: 4px 6px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text); border-radius: 6px;
+    text-align: right;
+    font-family: 'Share Tech Mono', monospace; font-size: 0.72rem;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-row > input[type="number"]:focus {
+    outline: none; border-color: var(--violet);
+    box-shadow: 0 0 0 2px rgba(124,58,237,0.15);
+}
+
+/* ═══════════════════════════════════════════
+   BOTTOM-RIGHT CONTROLS PANEL
+   ═══════════════════════════════════════════ */
+#controls-panel {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    width: 215px; z-index: 100;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-ctrl);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex; flex-direction: column; gap: 8px;
+    overflow: hidden;
+}
+/* gradient bottom stripe */
+#controls-panel::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--grad);
+    border-radius: 0 0 16px 16px;
+}
+
+.ctrl-group { display: flex; gap: 6px; }
+.ctrl-divider { height: 1px; background: var(--border); margin: 2px 0; }
+
+/* ── Buttons ── */
+button {
+    flex: 1; padding: 8px 10px; cursor: pointer;
+    background: var(--input-bg);
+    color: var(--text); -webkit-text-fill-color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-weight: 600; font-size: 0.8rem;
+    font-family: 'Josefin Sans', sans-serif;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+button:hover {
+    background: rgba(79,142,247,0.1);
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79,142,247,0.18);
+}
+button:active { transform: translateY(0); }
+
+button.primary {
+    background: linear-gradient(100deg, var(--blue), var(--violet));
+    color: #fff; -webkit-text-fill-color: #fff;
+    border: none;
+    box-shadow: 0 2px 12px rgba(79,142,247,0.3);
+}
+button.primary:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 4px 20px rgba(124,58,237,0.45);
+}
+
+.ctrl-wide {
+    width: 100%; flex: none; text-align: left;
+    padding: 9px 13px; font-size: 0.76rem;
+}
+button.danger {
+    color: var(--red); -webkit-text-fill-color: var(--red);
+    border-color: rgba(232,69,69,0.25);
+}
+button.danger:hover {
+    background: rgba(232,69,69,0.1);
+    border-color: var(--red);
+    box-shadow: 0 4px 12px rgba(232,69,69,0.18);
+}
+
+#lockCamBtn {
+    background: rgba(79,142,247,0.1);
+    color: var(--blue); -webkit-text-fill-color: var(--blue);
+    border-color: rgba(79,142,247,0.28);
+    font-family: 'Share Tech Mono', monospace; font-size: 0.66rem;
+}
+#lockCamBtn:hover { background: rgba(79,142,247,0.18); border-color: var(--blue); }
+
+/* ═══════════════════════════════════════════
+   COORDINATE LABELS
+   ═══════════════════════════════════════════ */
+.coord-label {
+    position: absolute;
+    color: var(--text); font-family: 'Share Tech Mono', monospace; font-size: 10px;
+    pointer-events: none;
+    background: var(--glass-bg);
+    padding: 2px 5px; border-radius: 4px;
+    border: 1px solid var(--border);
+    transform: translate(-50%, -50%);
+    opacity: 0.65; z-index: 50;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-card);
+}
+
+/* ═══════════════════════════════════════════
+   TRANSFORM INFO POPUP (top-right)
+   ═══════════════════════════════════════════ */
+#transform-popup {
+    position: fixed;
+    top: 20px; right: 20px;
+    width: 310px; z-index: 200;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-popup);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+    transition: opacity 0.28s cubic-bezier(.22,.68,0,1.4), transform 0.28s cubic-bezier(.22,.68,0,1.4);
+    pointer-events: none;
+    overflow: hidden;
+}
+#transform-popup::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--grad);
+}
+#transform-popup.visible {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: all;
+}
+
+#tp-close {
+    position: absolute; top: 10px; right: 12px;
+    background: none; border: none; font-size: 1.1rem; cursor: pointer;
+    color: var(--text); -webkit-text-fill-color: var(--text);
+    opacity: 0.38; padding: 2px 7px; border-radius: 6px;
+    flex: none; width: auto; font-weight: 400;
+    transition: opacity 0.15s, background 0.15s;
+}
+#tp-close:hover { opacity: 1; background: rgba(232,69,69,0.12); }
+
+.tp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 24px; }
+.tp-title { font-size: 0.83rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.35; }
+.tp-title span {
+    background: var(--grad);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    text-transform: uppercase;
+}
+.tp-desc { font-size: 0.76rem; color: var(--text-dim); line-height: 1.68; margin-bottom: 14px; }
+
+.tp-matrix-label {
+    font-size: 0.63rem; font-weight: 700; margin-bottom: 8px;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em;
+}
+.tp-matrix {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; line-height: 1.88;
+    color: var(--blue); white-space: pre; overflow-x: auto;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.08);
+}
+.tp-divider { height: 1px; background: var(--border); margin: 12px 0; }

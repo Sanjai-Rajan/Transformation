@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive 3D Transformation Lab with translation, rotation, scaling and orbital camera controls.">
+    <title>3D Transformation Lab | Advanced + Camera Controls</title>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── Left Panel: Title + Object + Transforms ── -->
+    <div id="ui-panel">
+
+        <!-- Header -->
+        <div class="panel-header">
+            <div class="panel-logo">
+                <span class="panel-dot"></span>
+                Transform Lab
+            </div>
+            <button class="theme-toggle" id="themeBtn">🌓 Mode</button>
+        </div>
+
+        <!-- Object Selector Card -->
+        <div class="ui-card">
+            <div class="ui-card-label">
+                <span class="card-icon">📦</span> Input Object
+            </div>
+            <select id="shapeSelector">
+                <option value="box">Basic: Cube</option>
+                <option value="sphere">Basic: Sphere</option>
+                <option value="torus">Basic: Torus Knot</option>
+                <option value="custom">Upload .OBJ File</option>
+            </select>
+            <div id="dropZone" style="display: none;">
+                🎨 Drop <strong>.OBJ</strong> here<br>
+                <span style="font-size:0.75em;opacity:0.7">+ optional <strong>.MTL</strong> for original colours</span><br>
+                <span style="font-size:0.7em;opacity:0.5">or click to upload</span>
+            </div>
+            <input type="file" id="fileInput" accept=".obj,.mtl" multiple style="display: none;">
+        </div>
+
+        <!-- Dynamically-generated transform cards -->
+        <div id="transforms-container"></div>
+
+    </div>
+
+    <!-- ── Bottom-right Controls Panel ─────────────── -->
+    <div id="controls-panel">
+        <div class="ctrl-group">
+            <button id="undoBtn" title="Undo">↶ Undo</button>
+            <button id="redoBtn" title="Redo">↷ Redo</button>
+            <button id="saveBtn" class="primary" title="Export JSON">💾 Save</button>
+        </div>
+        <div class="ctrl-divider"></div>
+        <button id="lockCamBtn" class="ctrl-wide">🔓 Camera Unlocked</button>
+        <button id="resetBtn" class="ctrl-wide danger">↺ Reset to Origin</button>
+    </div>
+
+    <!-- ── Canvas Coordinate Labels ────────────────── -->
+    <div id="labels-container"></div>
+
+    <!-- ── Transform Info Popup (top-right) ────────── -->
+    <div id="transform-popup">
+        <button id="tp-close" title="Close">×</button>
+        <div class="tp-header">
+            <div class="tp-title" id="tp-title"></div>
+        </div>
+        <p class="tp-desc" id="tp-desc"></p>
+        <div class="tp-divider"></div>
+        <div class="tp-matrix-label" id="tp-matrix-label"></div>
+        <div class="tp-matrix" id="tp-matrix"></div>
+    </div>
+
+    <!-- ── Application Logic ─────────────────────── -->
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>
